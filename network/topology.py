@@ -2,7 +2,8 @@ from mininet.cli import CLI
 from mininet.log import setLogLevel
 from mininet.net import Mininet
 from mininet.node import OVSSwitch
-
+from mininet.log import setLogLevel
+from decision_engine import NetworkCLI
 
 def create_network():
     net = Mininet(controller=None, switch=OVSSwitch, autoSetMacs=True)
@@ -28,7 +29,7 @@ def create_network():
         net.addLink(s3, s4)
 
         net.start()
-        CLI(net)
+        NetworkCLI(net)
     finally:
         net.stop()
 
