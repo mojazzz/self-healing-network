@@ -1,6 +1,7 @@
 import subprocess
 
 from mininet.cli import CLI
+from event_store import record_route
 
 
 PATHS = [
@@ -45,7 +46,7 @@ def apply_path(net):
             text=True,
             check=True,
         )
-
+    record_route(name, path)
     print(f"Applied: {name}")
 
 
